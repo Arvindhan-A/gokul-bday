@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Gokul</title>
+  <meta name="description" content="A birthday wish for Gokul - by Arvindhan" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<canvas id="cc"></canvas>
+
+<header>
+  <a href="/share" class="logo">Share</a>
+  <div class="header-info">arvindhan.com</div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg">
+    <div class="floating float-1"><span class="float-shape">&#9733;</span></div>
+    <div class="floating float-2"><span class="float-shape">&#9679;</span></div>
+    <div class="floating float-3"><span class="float-shape">&#9830;</span></div>
+    <div class="floating float-4"><span class="float-shape">&#9733;</span></div>
+  </div>
+  <div class="hero-content">
+    <p class="from-tag">a birthday message</p>
+    <h1 class="interactive-title">GOKUL</h1>
+    <p class="hero-sub">class 5 to now - some friendships just have infinite continues</p>
+    <div class="hero-scroll">
+      <div class="scroll-indicator"></div>
+    </div>
+  </div>
+</div>
+
+<div class="block achievement reveal">
+  <div class="block-inner">
+    <span class="block-label">achievement unlocked</span>
+    <h2 class="block-title">HOUSE CAPTAIN</h2>
+    <p class="block-text">
+      this year, gokul became house captain of SATPURA. we are all proud of him. but honestly? that's not even the best thing about him.
+    </p>
+  </div>
+</div>
+
+<div class="block message reveal" id="message-section">
+  <div class="block-inner">
+    <span class="block-label">from: arvindhan</span>
+    <h2 class="block-title">hey gokul</h2>
+    <p class="block-text">
+      bro, i don't really know how to say this, but here goes.
+      <br><br>
+      the thing about you is... you never changed. even when things got big for you, even when everyone started noticing you - you stayed the same guy. that's rare. that's why people actually like you.
+      <br><br>
+      you have a lot of friends who really know you. and i think that's the real win here. not any trophy or title - just that people actually know the real you and still love you.
+      <br><br>
+      thank you for letting me be one of those people.
+    </p>
+    <div class="block-sig">- arvindhan</div>
+    <button class="export-btn" id="export-btn">Save as Image</button>
+  </div>
+</div>
+
+<div class="block heartfelt reveal">
+  <div class="block-inner">
+    <span class="block-label">sincere wishes</span>
+    <h2 class="block-title">HAPPY BIRTHDAY</h2>
+    <p class="block-text">
+      gokul, i hope this year brings you everything good. 
+      keep being yourself. keep winning. but mostly - just keep being the guy who never changed.
+      <br><br>
+      you're the kind of friend people wish they had more of. and i'm glad i have you.
+    </p>
+    <div class="thanks">THANK YOU FOR BEING YOU</div>
+  </div>
+</div>
+
+<div class="block wishes reveal">
+  <div class="block-inner">
+    <span class="block-label">extra lives</span>
+    <div class="wish-list">
+      <div class="wish-item">
+        <span class="wish-num">01</span>
+        <div>
+          <div class="wish-title">more wins</div>
+          <div class="wish-desc">keep winning, keep leading</div>
+        </div>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">02</span>
+        <div>
+          <div class="wish-title">real ones</div>
+          <div class="wish-desc">the friends who stay forever</div>
+        </div>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">03</span>
+        <div>
+          <div class="wish-title">stay real</div>
+          <div class="wish-desc">never change who you are</div>
+        </div>
+      </div>
+      <div class="wish-item">
+        <span class="wish-num">04</span>
+        <div>
+          <div class="wish-title">good energy</div>
+          <div class="wish-desc">never run out of it</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="block photos-grid reveal">
+  <div class="block-inner">
+    <span class="block-label">memories</span>
+    <div class="photo-grid">
+      <div class="photo-slot">
+        <span class="photo-num">01</span>
+        <img src="{{ url_for('static', filename='IMG_20251226_111835002_HDR_PORTRAIT.jpg') }}" alt="gokul" />
+      </div>
+      <div class="photo-slot">
+        <span class="photo-num">02</span>
+        <img src="{{ url_for('static', filename='IMG_20260110_070137916_HDR.jpg') }}" alt="gokul" />
+      </div>
+      <div class="photo-slot">
+        <span class="photo-num">03</span>
+        <img src="{{ url_for('static', filename='IMG_20260121_212619426_HDR.jpg') }}" alt="gokul" />
+      </div>
+      <div class="photo-slot">
+        <span class="photo-num">04</span>
+        <img src="{{ url_for('static', filename='IMG_20260315_175010453.jpg') }}" alt="gokul" />
+      </div>
+    </div>
+    <p class="photo-note">click any photo to enlarge</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-text">HAPPY<br>BIRTHDAY<br>GOKUL</div>
+  <p class="footer-sub">made with love by arvindhan</p>
+  <div class="footer-links">
+    <a href="/share">share this page</a>
+    <a href="https://arvindhan.com" target="_blank">arvindhan.com</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightbox-img" src="" alt="fullscreen" />
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

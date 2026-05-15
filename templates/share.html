@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share - Happy Birthday Gokul</title>
+  <meta name="description" content="Share this birthday wish" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <style>
+    body { overflow-x: hidden; }
+  </style>
+</head>
+<body>
+
+<div class="share-hero">
+  <h1 class="share-title reveal">SHARE THE LOVE</h1>
+  <p class="share-text reveal">
+    want to share this birthday page with gokul? 
+    copy the link below and send it to him!
+  </p>
+  
+  <div class="share-link reveal" onclick="copyLink()">
+    COPY LINK
+  </div>
+  
+  <div class="share-buttons reveal">
+    <button class="share-btn" onclick="copyLink()">COPY LINK</button>
+    <button class="share-btn" onclick="shareWhatsApp()">WHATSAPP</button>
+    <button class="share-btn" onclick="shareTwitter()">TWITTER</button>
+  </div>
+  
+  <a href="/" class="share-link reveal" style="margin-top: 2rem; text-decoration: none;">
+    BACK TO BIRTHDAY
+  </a>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+function copyLink() {
+  const url = window.location.origin;
+  navigator.clipboard.writeText(url).then(function() {
+    alert('Link copied! Share it with gokul.');
+  });
+}
+
+function shareWhatsApp() {
+  const url = encodeURIComponent(window.location.origin);
+  window.open('https://wa.me/?text=Check+this+out:+' + url, '_blank');
+}
+
+function shareTwitter() {
+  const url = encodeURIComponent(window.location.origin);
+  const text = encodeURIComponent('Happy Birthday Gokul! 🎂');
+  window.open('https://twitter.com/intent/tweet?url=' + url + '&text=' + text, '_blank');
+}
+</script>
+
+</body>
+</html>
